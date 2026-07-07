@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pica Pollo Sara — El Verdadero Sabor Dominicano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #110808;
+            --bg2: #1a0e0e;
+            --card: #201414;
+            --card-hover: #2a1a1a;
+            --accent: #d42b2b;
+            --accent-light: #ef5350;
+            --accent-glow: rgba(212, 43, 43, 0.3);
+            --gold: #f5a623;
+            --gold-light: #ffd54f;
+            --gold-glow: rgba(245, 166, 35, 0.2);
+            --fg: #fff5ef;
+            --fg2: #ffddc8;
+            --muted: #9a8078;
+            --border: #352020;
+            --success: #66bb6a;
+            --dark-overlay: rgba(10, 4, 4, 0.65);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--fg); overflow-x: hidden; }
+        h1, h2, h3, h4, h5 { font-family: 'Montserrat', sans-serif; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            backdrop-filter: blur(18px); background: rgba(17, 8, 8, 0.82);
+            border-bottom: 1px solid rgba(212, 43, 43, 0.15);
+            transition: all 0.35s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(17, 8, 8, 0.96);
+            box-shadow: 0 4px 40px rgba(0,0,0,0.6);
+            border-bottom-color: var(--accent);
+        }
+        .nav-link {
+            color: var(--fg2); font-size: 0.82rem; font-weight: 600;
+            text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+            transition: color 0.3s; position: relative;
+        }
+        .nav-link:hover { color: var(--gold); }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--gold); transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn-pedir {
+            background: var(--accent); color: #fff; font-weight: 800;
+            padding: 10px 24px; border-radius: 10px; border: none; cursor: pointer;
+            font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-pedir:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); background: var(--accent-light); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #e6951a);
+            color: #1a0a00; font-weight: 800; padding: 16px 36px; border-radius: 14px;
+            border: none; cursor: pointer; font-size: 0.95rem; letter-spacing: 0.03em;
+            font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+            box-shadow: 0 6px 25px var(--gold-glow);
+        }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(245,166,35,0.35); }
+
+        .btn-white-red {
+            background: #fff; color: var(--accent); font-weight: 800;
+            padding: 16px 36px; border-radius: 14px; border: 2px solid var(--accent);
+            cursor: pointer; font-size: 0.95rem; letter-spacing: 0.03em;
+            font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+        }
+        .btn-white-red:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+
+        .btn-red-sm {
+            background: var(--accent); color: #fff; font-weight: 700;
+            padding: 12px 28px; border-radius: 10px; border: none; cursor: pointer;
+            font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif; transition: all 0.3s;
+        }
+        .btn-red-sm:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center;
+            justify-content: center; text-align: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; z-index: 0;
+            background: url('https://picsum.photos/seed/crispy-fried-chicken-plate/1600/900.jpg') center/cover no-repeat;
+            filter: brightness(0.6) saturate(1.3);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, rgba(17,8,8,0.5) 0%, rgba(17,8,8,0.3) 40%, rgba(17,8,8,0.85) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 24px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.35);
+            padding: 8px 20px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+            color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em;
+            margin-bottom: 24px; animation: fadeUp 0.8s ease forwards;
+        }
+        .hero-badge .steam { animation: steam 2s ease-in-out infinite; }
+        @keyframes steam { 0%,100%{opacity:1;transform:translateY(0)} 50%{opacity:0.5;transform:translateY(-3px)} }
+        .hero-title {
+            font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.08;
+            letter-spacing: -0.02em; animation: fadeUp 0.8s ease 0.1s forwards; opacity: 0;
+        }
+        .hero-title .gold { color: var(--gold); }
+        .hero-sub {
+            font-size: 1.15rem; color: rgba(255,245,239,0.8); line-height: 1.7;
+            margin-top: 20px; max-width: 560px; margin-left: auto; margin-right: auto;
+            animation: fadeUp 0.8s ease 0.2s forwards; opacity: 0;
+        }
+        .hero-btns {
+            display: flex; gap: 16px; justify-content: center; margin-top: 36px; flex-wrap: wrap;
+            animation: fadeUp 0.8s ease 0.3s forwards; opacity: 0;
+        }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+        /* ===== COMBOS ===== */
+        .combo-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            overflow: hidden; transition: all 0.4s ease; position: relative;
+        }
+        .combo-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .combo-card:hover { border-color: rgba(212,43,43,0.3); transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        .combo-card:hover::before { opacity: 1; }
+        .combo-card .img-wrap { overflow: hidden; position: relative; height: 220px; }
+        .combo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .combo-card:hover img { transform: scale(1.08); }
+        .combo-badge {
+            position: absolute; top: 14px; left: 14px;
+            background: var(--accent); color: #fff; padding: 5px 14px; border-radius: 8px;
+            font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .combo-badge.gold { background: linear-gradient(135deg, var(--gold), #e6951a); color: #1a0a00; }
+        .combo-info { padding: 22px; }
+        .combo-cat { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+        .combo-name { font-size: 1.2rem; font-weight: 800; margin: 6px 0; }
+        .combo-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+        .combo-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .combo-price { font-size: 1.6rem; font-weight: 900; color: var(--gold); font-family: 'Montserrat', sans-serif; }
+        .combo-price small { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+
+        /* ===== MENU CATEGORIAS ===== */
+        .menu-tab {
+            padding: 10px 24px; border-radius: 100px; font-size: 0.8rem; font-weight: 700;
+            border: 1px solid var(--border); background: var(--card); color: var(--muted);
+            cursor: pointer; transition: all 0.3s; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .menu-tab:hover, .menu-tab.active {
+            border-color: var(--accent); color: #fff; background: var(--accent);
+        }
+        .menu-item {
+            display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            transition: all 0.3s;
+        }
+        .menu-item:hover { border-color: rgba(212,43,43,0.25); background: var(--card-hover); }
+        .menu-item img { width: 70px; height: 70px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+        .menu-item-info { flex: 1; }
+        .menu-item-name { font-weight: 700; font-size: 0.95rem; }
+        .menu-item-desc { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+        .menu-item-price { font-weight: 900; color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 1.05rem; white-space: nowrap; }
+
+        /* ===== SUCURSALES ===== */
+        .sucursal-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 22px; transition: all 0.3s;
+        }
+        .sucursal-card:hover { border-color: rgba(212,43,43,0.3); transform: translateX(4px); }
+        .sucursal-name { font-weight: 800; font-size: 1rem; color: var(--gold); }
+        .sucursal-addr { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+        .sucursal-hours { font-size: 0.75rem; color: var(--success); margin-top: 6px; }
+        .sucursal-btns { display: flex; gap: 8px; margin-top: 12px; }
+        .sucursal-btn {
+            padding: 7px 16px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+            border: none; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .sucursal-btn.call { background: var(--accent); color: #fff; }
+        .sucursal-btn.call:hover { background: var(--accent-light); }
+        .sucursal-btn.map { background: rgba(245,166,35,0.1); color: var(--gold); border: 1px solid rgba(245,166,35,0.2); }
+        .sucursal-btn.map:hover { background: rgba(245,166,35,0.2); }
+
+        .map-placeholder {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            overflow: hidden; position: relative; min-height: 420px;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+        }
+        .map-pin {
+            position: absolute; width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
+            background: var(--accent); transform: rotate(-45deg);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px var(--accent-glow); cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .map-pin:hover { transform: rotate(-45deg) scale(1.2); }
+        .map-pin i { transform: rotate(45deg); color: #fff; font-size: 0.7rem; }
+
+        /* ===== CTA ===== */
+        .cta-final {
+            background: linear-gradient(135deg, var(--accent), #a01a1a);
+            border-radius: 24px; padding: 70px 40px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .cta-final::before {
+            content: ''; position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(245,166,35,0.15), transparent 70%);
+            top: -200px; right: -100px; pointer-events: none;
+        }
+        .cta-final::after {
+            content: ''; position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+            bottom: -100px; left: -50px; pointer-events: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer { border-top: 1px solid var(--border); background: var(--bg2); }
+        .footer-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; transition: color 0.3s; }
+        .footer-link:hover { color: var(--gold); }
+        .social-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--card); border: 1px solid var(--border);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--muted); font-size: 1rem; transition: all 0.3s; text-decoration: none;
+        }
+        .social-icon:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+        /* ===== SECTION HELPERS ===== */
+        .sec-tag {
+            display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem;
+            color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em;
+            font-weight: 700; margin-bottom: 12px; font-family: 'Montserrat', sans-serif;
+        }
+        .sec-tag .line { width: 28px; height: 2px; background: var(--gold); }
+        .sec-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; line-height: 1.1; }
+        .sec-desc { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; margin-top: 12px; }
+
+        /* ===== CHATBOT ===== */
+        .chat-toggle {
+            position: fixed; bottom: 24px; right: 24px; width: 62px; height: 62px;
+            border-radius: 16px; background: var(--accent); border: none; cursor: pointer;
+            z-index: 200; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: #fff; box-shadow: 0 8px 30px var(--accent-glow);
+            transition: all 0.3s;
+        }
+        .chat-toggle:hover { transform: scale(1.08); box-shadow: 0 12px 40px rgba(212,43,43,0.45); }
+        .chat-toggle .badge {
+            position: absolute; top: -5px; right: -5px; width: 20px; height: 20px;
+            background: var(--gold); border-radius: 50%; font-size: 0.6rem;
+            display: flex; align-items: center; justify-content: center;
+            color: #1a0a00; font-weight: 800;
+        }
+        .chat-window {
+            position: fixed; bottom: 98px; right: 24px; width: 390px;
+            max-width: calc(100vw - 32px); height: 540px; max-height: calc(100vh - 130px);
+            background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+            z-index: 199; display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+            transform: scale(0.9) translateY(20px); opacity: 0; pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); transform-origin: bottom right;
+        }
+        .chat-window.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+        .chat-header {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+        }
+        .chat-avatar {
+            width: 40px; height: 40px; border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem;
+        }
+        .chat-status { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--success); }
+        .chat-status .od { width: 5px; height: 5px; background: var(--success); border-radius: 50%; animation: steam 2s ease-in-out infinite; }
+        .chat-close { margin-left: auto; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 4px; transition: color 0.3s; }
+        .chat-close:hover { color: var(--fg); }
+        .chat-messages {
+            flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column;
+            gap: 10px; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+        }
+        .chat-messages::-webkit-scrollbar { width: 3px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .msg { max-width: 85%; padding: 12px 16px; border-radius: 14px; font-size: 0.84rem; line-height: 1.6; animation: msgIn 0.3s ease forwards; }
+        @keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; color: rgba(255,245,239,0.9); }
+        .msg.user { align-self: flex-end; background: var(--accent); color: #fff; font-weight: 600; border-bottom-right-radius: 4px; }
+        .msg .mt { display: block; font-size: 0.6rem; margin-top: 5px; opacity: 0.45; }
+        .typing-ind { display: flex; gap: 4px; padding: 12px 16px; align-self: flex-start; }
+        .typing-ind span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: tb 1.4s ease-in-out infinite; }
+        .typing-ind span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-ind span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes tb { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-5px);opacity:1} }
+        .chat-qrs { padding: 0 16px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .qr {
+            background: rgba(212,43,43,0.08); border: 1px solid rgba(212,43,43,0.2);
+            color: var(--fg2); padding: 7px 14px; border-radius: 100px; font-size: 0.72rem;
+            cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; font-weight: 600;
+        }
+        .qr:hover { background: rgba(212,43,43,0.18); border-color: var(--accent); }
+        .chat-input-area { padding: 14px 16px; border-top: 1px solid var(--border); background: var(--card); display: flex; gap: 8px; }
+        .chat-input {
+            flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 11px 14px; color: var(--fg); font-size: 0.84rem; font-family: 'DM Sans', sans-serif;
+            outline: none; transition: border-color 0.3s;
+        }
+        .chat-input:focus { border-color: var(--accent); }
+        .chat-input::placeholder { color: var(--muted); }
+        .chat-send {
+            width: 42px; height: 42px; border-radius: 10px; background: var(--accent);
+            border: none; cursor: pointer; color: #fff; font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0;
+        }
+        .chat-send:hover { transform: scale(1.05); background: var(--accent-light); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== AMBIENT ===== */
+        .bg-ambient {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 500px 400px at 10% 20%, rgba(212,43,43,0.04), transparent),
+                radial-gradient(ellipse 400px 350px at 90% 70%, rgba(245,166,35,0.03), transparent);
+        }
+
+        /* ===== DIVIDER WAVE ===== */
+        .wave-divider { position: relative; z-index: 1; }
+        .wave-divider svg { display: block; width: 100%; }
+
+        @media (max-width: 768px) {
+            .chat-window { width: calc(100vw - 16px); right: 8px; bottom: 94px; height: calc(100vh - 110px); }
+            .chat-toggle { bottom: 18px; right: 18px; width: 54px; height: 54px; font-size: 1.2rem; }
+            .cta-final { padding: 48px 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-ambient"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" style="text-decoration:none; display:flex; align-items:center; gap:10px;">
+            <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-drumstick-bite" style="color:#fff;font-size:1.1rem;"></i>
+            </div>
+            <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.1rem;color:var(--fg);letter-spacing:0.02em;">
+                PICA POLLO <span style="color:var(--gold);">SARA</span>
+            </span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#inicio" class="nav-link">Inicio</a>
+            <a href="#combos" class="nav-link">Menu</a>
+            <a href="#sucursales" class="nav-link">Sucursales</a>
+            <a href="#nosotros" class="nav-link">Nosotros</a>
+        </div>
+        <button class="btn-pedir" onclick="openChat()">
+            <i class="fas fa-phone" style="margin-right:6px;"></i> Pedir Ahora
+        </button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-fire steam"></i> Recien hecho, crujiente y jugoso</div>
+        <h1 class="hero-title">El Verdadero Sabor del <span class="gold">Pica Pollo</span> Dominicano</h1>
+        <p class="hero-sub">Crujiente por fuera, jugoso por dentro. Calidad que se siente en cada bocado. Tradicion, sabor y sazon de la casa.</p>
+        <div class="hero-btns">
+            <button class="btn-gold" onclick="document.getElementById('combos').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-utensils" style="margin-right:8px;"></i> Ver Menu
+            </button>
+            <button class="btn-white-red" onclick="document.getElementById('sucursales').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-map-marker-alt" style="margin-right:8px;"></i> Buscar Sucursal
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COMBOS DESTACADOS ===== -->
+<section id="combos" class="py-24" style="position:relative;z-index:1;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <div class="sec-tag justify-center"><span class="line"></span> Lo mas pedido <span class="line" style="transform:scaleX(-1);"></span></div>
+            <h2 class="sec-title">Nuestros Combos Mas Pedidos</h2>
+            <p class="sec-desc mx-auto text-center">Elige tu combo favorito y pidelo en segundos. Todos incluyen nuestro pica pollo signature crujiente.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="combosGrid"></div>
+    </div>
+</section>
+
+<!-- ===== MENU COMPLETO ===== -->
+<section class="py-24" style="background:var(--bg2);position:relative;z-index:1;">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <div class="sec-tag justify-center"><span class="line"></span> Menu completo <span class="line" style="transform:scaleX(-1);"></span></div>
+            <h2 class="sec-title">Todo Nuestro Menu</h2>
+        </div>
+        <div class="flex justify-center gap-3 mb-10 flex-wrap reveal" id="menuTabs"></div>
+        <div class="flex flex-col gap-4" id="menuList"></div>
+    </div>
+</section>
+
+<!-- ===== SUCURSALES ===== -->
+<section id="sucursales" class="py-24" style="position:relative;z-index:1;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <div class="sec-tag justify-center"><span class="line"></span> Encuentranos <span class="line" style="transform:scaleX(-1);"></span></div>
+            <h2 class="sec-title">Tu Pica Pollo Sara Mas Cercano</h2>
+            <p class="sec-desc mx-auto text-center">Tenemos multiples ubicaciones para que nunca estes lejos del mejor pica pollo.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+            <div class="map-placeholder reveal">
+                <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,43,43,0.05),rgba(245,166,35,0.03));"></div>
+                <!-- Pines de sucursales -->
+                <div class="map-pin" style="top:25%;left:30%;" title="Bella Vista" onclick="highlightSucursal(0)"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="map-pin" style="top:40%;left:55%;" title="Santiago" onclick="highlightSucursal(1)"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="map-pin" style="top:55%;left:35%;" title="Los Alcarrizos" onclick="highlightSucursal(2)"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="map-pin" style="top:35%;left:70%;" title="Santo Domingo Este" onclick="highlightSucursal(3)"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="map-pin" style="top:65%;left:60%;" title="San Cristobal" onclick="highlightSucursal(4)"><i class="fas fa-drumstick-bite"></i></div>
+                <div style="position:relative;z-index:1;text-align:center;">
+                    <i class="fas fa-map-marked-alt" style="font-size:2.5rem;color:var(--accent);opacity:0.3;"></i>
+                    <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">Haz clic en un pin o busca en la lista</p>
+                </div>
+            </div>
+            <div class="flex flex-col gap-4 overflow-y-auto reveal" style="max-height:460px;" id="sucursalesList"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros" class="py-24" style="background:var(--bg2);position:relative;z-index:1;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <img src="https://picsum.photos/seed/dominican-kitchen-cooking/600/500.jpg" alt="Cocina Pica Pollo Sara" style="border-radius:20px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+            </div>
+            <div class="reveal" style="transition-delay:0.15s;">
+                <div class="sec-tag"><span class="line"></span> Nuestra historia</div>
+                <h2 class="sec-title">Tradicion que se Hereda de Generacion en Generacion</h2>
+                <p class="sec-desc" style="max-width:none;">
+                    Pica Pollo Sara nacio de la receta de la abuela Sara, un sazon unico que combina especias dominicanas con una tecnica de fritura que logra el equilibrio perfecto: crujiente por fuera, tierno y jugoso por dentro.
+                </p>
+                <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-top:16px;">
+                    Desde nuestro primer local en Santo Domingo hasta hoy, no hemos cambiado ni un gramo de nuestra receta. Cada pieza se marina por 24 horas, se empaniza a mano y se frie en el momento. Sin atajos, sin congelados, sin compromisos.
+                </p>
+                <div class="grid grid-cols-3 gap-6 mt-8">
+                    <div style="text-align:center;">
+                        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:var(--gold);">15+</div>
+                        <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Anos de tradicion</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:var(--gold);">5</div>
+                        <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Sucursales</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:var(--gold);">2M+</div>
+                        <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Pollos vendidos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="py-24" style="position:relative;z-index:1;">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="cta-final reveal">
+            <div style="position:relative;z-index:1;">
+                <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin-bottom:16px;">Hambre? No esperes mas.</h2>
+                <p style="font-size:1.05rem;color:rgba(255,255,255,0.85);max-width:500px;margin:0 auto 32px;line-height:1.7;">
+                    Llama a tu sucursal mas cercana o pide por tu app de delivery favorita. El pica pollo caliente te espera.
+                </p>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <a href="tel:+18095551234" class="btn-gold" style="text-decoration:none;display:inline-flex;align-items:center;">
+                        <i class="fas fa-phone" style="margin-right:8px;"></i> Llamar Central
+                    </a>
+                    <button class="btn-white-red" onclick="openChat()">
+                        <i class="fas fa-motorcycle" style="margin-right:8px;"></i> Pedir por Delivery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-14" style="position:relative;z-index:1;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-10 mb-10">
+            <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-drumstick-bite" style="color:#fff;font-size:0.9rem;"></i>
+                    </div>
+                    <span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:1rem;">PICA POLLO <span style="color:var(--gold);">SARA</span></span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;">El verdadero sabor del pica pollo dominicano. Tradicion, sazon y calidad desde 2009.</p>
+            </div>
+            <div>
+                <h4 style="font-size:0.78rem;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.1em;color:var(--fg2);">Menu</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#combos" class="footer-link">Combos</a>
+                    <a href="#combos" class="footer-link">Pollo por pieza</a>
+                    <a href="#combos" class="footer-link">Acompanamientos</a>
+                    <a href="#combos" class="footer-link">Bebidas</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size:0.78rem;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.1em;color:var(--fg2);">Sucursales</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#sucursales" class="footer-link">Bella Vista</a>
+                    <a href="#sucursales" class="footer-link">Santiago</a>
+                    <a href="#sucursales" class="footer-link">Los Alcarrizos</a>
+                    <a href="#sucursales" class="footer-link">Santo Domingo Este</a>
+                    <a href="#sucursales" class="footer-link">San Cristobal</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size:0.78rem;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.1em;color:var(--fg2);">Siguenos</h4>
+                <div class="flex gap-3 mb-4">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;">
+                    <i class="fas fa-phone" style="color:var(--accent);width:16px;"></i> (809) 555-1234<br>
+                    <i class="fas fa-envelope" style="color:var(--accent);width:16px;"></i> info@picopollosara.do
+                </p>
+            </div>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <span style="font-size:0.72rem;color:var(--muted);">2024 Pica Pollo Sara. Todos los derechos reservados.</span>
+            <span style="font-size:0.72rem;color:var(--muted);">Hecho con <i class="fas fa-heart" style="color:var(--accent);font-size:0.65rem;"></i> y mucho sazon dominicano</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== CHAT TOGGLE ===== -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Abrir chat">
+    <i class="fas fa-comments" id="chatToggleIcon"></i>
+    <div class="badge" id="chatBadge">1</div>
+</button>
+
+<!-- ===== CHAT WINDOW ===== -->
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Asistente Pica Pollo Sara">
+    <div class="chat-header">
+        <div class="chat-avatar"><i class="fas fa-drumstick-bite"></i></div>
+        <div>
+            <div style="font-weight:800;font-size:0.9rem;">Pica Pollo Sara</div>
+            <div class="chat-status"><span class="od"></span> En linea — Listo para tu pedido</div>
+        </div>
+        <button class="chat-close" onclick="toggleChat()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-qrs" id="quickReplies"></div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Que te antoja hoy?" autocomplete="off" aria-label="Mensaje">
+        <button class="chat-send" onclick="sendMessage()" aria-label="Enviar"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+// ===== BASE DE CONOCIMIENTO — PICA POLLO SARA =====
+const BIZ = {
+    nombre: "Pica Pollo Sara",
+    telefono: "(809) 555-1234",
+    whatsapp: "18095551234",
+    horario: "Lunes a Domingo 11:00 AM - 10:00 PM",
+    delivery: ["Uber Eats", "PedidosYa", "Google Food"],
+    instagram: "@picapollosara",
+    fundado: "2009",
+
+    combos: [
+        { nombre:"Combo Sara 1", precio:380, desc:"2 piezas de pica pollo + fritos + bebida", badge:"Mas vendido", badgeColor:"", img:"sara-combo-1" },
+        { nombre:"Combo Familiar", precio:1700, desc:"8 piezas de pica pollo + 3 acompanamientos + 4 bebidas + ensalada", badge:"Familia", badgeColor:"gold", img:"sara-combo-familia" },
+        { nombre:"Sara Simple", precio:190, desc:"1 pieza de pica pollo + fritos", badge:"Economico", badgeColor:"", img:"sara-simple" },
+        { nombre:"Combo Duo", precio:680, desc:"4 piezas de pica pollo + 2 fritos + 2 bebidas", badge:"Parejas", badgeColor:"gold", img:"sara-duo" }
+    ],
+
+    menu: {
+        pollo: [
+            { nombre:"Pica Pollo por pieza", precio:95, desc:"Nuestra pieza signature crujiente" },
+            { nombre:"Pechuga entera", precio:180, desc:"Pechuga crujiente completa, jugosa por dentro" },
+            { nombre:"Muslo", precio:85, desc:"Muslo con el sazon original de la abuela Sara" },
+            { nombre:"Contramuslo", precio:80, desc:"Contramuslo crujiente, favorito de los ninos" },
+            { nombre:"Alita x3", precio:120, desc:"Tres alitas doradas y crujientes" },
+            { nombre:"Pica Pollo Picante", precio:105, desc:"Con nuestro sazon picante especial para los atrevidos" }
+        ],
+        acompanamientos: [
+            { nombre:"Fritos (porcion)", precio:65, desc:"Fritos dorados crujientes con sazon" },
+            { nombre:"Tostones", precio:70, desc:"Platanos verdes fritos y aplastados" },
+            { nombre:"Moro de habichuelas", precio:85, desc:"Arroz con habichuelas rojas, receta criolla" },
+            { nombre:"Ensalada verde", precio:75, desc:"Lechuga, tomate, repollo con vinagreta" },
+            { nombre:"Yuca frita", precio:80, desc:"Yuca dorada con mojo de ajo" },
+            { nombre:"Arepa dominicana", precio:45, desc:"Arepa de maiz recien hecha" }
+        ],
+        bebidas: [
+            { nombre:"Agua embotellada", precio:35, desc:"Agua purificada fria" },
+            { nombre:"Refresco en lata", precio:45, desc:"Coca-Cola, Sprite, Fanta" },
+            { nombre:"Jugo natural", precio:65, desc:"Jugo de naranja, chinola o jugo de lata" },
+            { nombre:"Malta Morena", precio:55, desc:"La malta dominicana por excelencia" },
+            { nombre:"Agua de coco", precio:70, desc:"Agua de coco natural fresca" }
+        ],
+        extras: [
+            { nombre:"Salsa extra", precio:15, desc:"Salsa de la casa, picante o ketchup" },
+            { nombre:"Ajo extra", precio:20, desc:"Ajo machacado fresco para tu pollo" },
+            { nombre:"Limón", precio:10, desc:"Limones frescos cortados" },
+            { nombre:"Pan de agua", precio:25, desc:"Pan de agua dominicano" }
+        ]
+    },
+
+    sucursales: [
+        { nombre:"Bella Vista", direccion:"Av. Rómulo Betancourt #456, Bella Vista, Santo Domingo", telefono:"(809) 555-1001", horario:"11:00 AM - 10:00 PM", coords:{top:"25%",left:"30%"} },
+        { nombre:"Santiago", direccion:"Calle Padre Las Casas #78, Santiago de los Caballeros", telefono:"(809) 555-1002", horario:"11:00 AM - 11:00 PM", coords:{top:"40%",left:"55%"} },
+        { nombre:"Los Alcarrizos", direccion:"Av. Los Alcarrizos #120, Los Alcarrizos", telefono:"(809) 555-1003", horario:"11:00 AM - 9:30 PM", coords:{top:"55%",left:"35%"} },
+        { nombre:"Santo Domingo Este", direccion:"Autopista San Isidro km 8, Santo Domingo Este", telefono:"(809) 555-1004", horario:"11:00 AM - 10:00 PM", coords:{top:"35%",left:"70%"} },
+        { nombre:"San Cristobal", direccion:"Calle Jose Maria Heredia #33, San Cristobal", telefono:"(809) 555-1005", horario:"11:00 AM - 9:00 PM", coords:{top:"65%",left:"60%"} }
+    ]
+};
+
+// ===== RENDERIZAR COMBOS =====
+function renderCombos() {
+    const g = document.getElementById('combosGrid');
+    g.innerHTML = '';
+    BIZ.combos.forEach((c, i) => {
+        g.innerHTML += `
+        <div class="combo-card reveal" style="transition-delay:${i*0.08}s;">
+            <div class="img-wrap">
+                <img src="https://picsum.photos/seed/${c.img}/400/280.jpg" alt="${c.nombre}" loading="lazy">
+                <div class="combo-badge ${c.badgeColor}">${c.badge}</div>
+            </div>
+            <div class="combo-info">
+                <div class="combo-cat">Combo</div>
+                <div class="combo-name">${c.nombre}</div>
+                <div class="combo-desc">${c.desc}</div>
+                <div class="combo-bottom">
+                    <div class="combo-price">$${c.precio} <small>RD</small></div>
+                    <button class="btn-red-sm" onclick="askCombo('${c.nombre}')">Pedir</button>
+                </div>
+            </div>
+        </div>`;
+    });
+}
+renderCombos();
+
+// ===== RENDERIZAR MENU =====
+let activeMenuTab = 'pollo';
+function renderMenuTabs() {
+    const t = document.getElementById('menuTabs');
+    const cats = [
+        { id:'pollo', label:'Pollo', icon:'fa-drumstick-bite' },
+        { id:'acompanamientos', label:'Acompanamientos', icon:'fa-french-fries' },
+        { id:'bebidas', label:'Bebidas', icon:'fa-glass-water' },
+        { id:'extras', label:'Extras', icon:'fa-pepper-hot' }
+    ];
+    t.innerHTML = '';
+    cats.forEach(c => {
+        t.innerHTML += `<button class="menu-tab ${c.id===activeMenuTab?'active':''}" onclick="switchMenuTab('${c.id}',this)"><i class="fas ${c.icon}" style="margin-right:6px;"></i>${c.label}</button>`;
+    });
+}
+function switchMenuTab(cat, btn) {
+    activeMenuTab = cat;
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenuList();
+}
+function renderMenuList() {
+    const l = document.getElementById('menuList');
+    l.innerHTML = '';
+    BIZ.menu[activeMenuTab].forEach((item, i) => {
+        const seed = `sara-${activeMenuTab}-${i}`;
+        l.innerHTML += `
+        <div class="menu-item" style="animation:fadeUp 0.4s ease ${i*0.05}s forwards;opacity:0;">
+            <img src="https://picsum.photos/seed/${seed}/140/140.jpg" alt="${item.nombre}" loading="lazy">
+            <div class="menu-item-info">
+                <div class="menu-item-name">${item.nombre}</div>
+                <div class="menu-item-desc">${item.desc}</div>
+            </div>
+            <div class="menu-item-price">$${item.precio} <small style="font-size:0.65rem;font-weight:400;color:var(--muted);">RD</small></div>
+        </div>`;
+    });
+}
+renderMenuTabs();
+renderMenuList();
+
+// ===== RENDERIZAR SUCURSALES =====
+function renderSucursales() {
+    const l = document.getElementById('sucursalesList');
+    l.innerHTML = '';
+    BIZ.sucursales.forEach((s, i) => {
+        l.innerHTML += `
+        <div class="sucursal-card" id="suc-${i}">
+            <div class="sucursal-name"><i class="fas fa-map-pin" style="margin-right:6px;color:var(--accent);font-size:0.85rem;"></i>${s.nombre}</div>
+            <div class="sucursal-addr">${s.direccion}</div>
+            <div class="sucursal-hours"><i class="fas fa-clock" style="margin-right:4px;"></i>${s.horario}</div>
+            <div class="sucursal-btns">
+                <button class="sucursal-btn call" onclick="window.open('tel:${s.telefono.replace(/[^\d+]/g,'')}')"><i class="fas fa-phone" style="margin-right:4px;"></i>Llamar</button>
+                <button class="sucursal-btn map" onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(s.direccion)}','_blank')"><i class="fas fa-directions" style="margin-right:4px;"></i>Ver Mapa</button>
+            </div>
+        </div>`;
+    });
+}
+renderSucursales();
+
+function highlightSucursal(idx) {
+    const el = document.getElementById('suc-' + idx);
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.borderColor = 'var(--accent)';
+        el.style.background = 'var(--card-hover)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.background = ''; }, 2000);
+    }
+}
+
+function askCombo(name) {
+    openChat();
+    setTimeout(() => processInput('Quiero pedir el ' + name), 500);
+}
+
+// ===== CHATBOT IA — PICA POLLO SARA =====
+const INTENTS = [
+    { id:"saludo", keys:["hola","buenas","hey","buenos dias","buenas tardes","buenas noches","que tal","saludos","hi","hello","dia"],
+      resp:()=>{const h=new Date().getHours();const g=h<12?"Buenos dias":h<19?"Buenas tardes":"Buenas noches";return[`${g}! Bienvenido a ${BIZ.nombre}. Estoy listo para tomar tu pedido o ayudarte con lo que necesites. Que te antoja hoy?`,`${g}! Que bueno que nos visitas. Te puedo ayudar a pedir tu combo favorito, encontrar una sucursal o ver el menu. Que prefieres?`];}
+    },
+    { id:"combo", keys:["combo","combos","paquete","oferta","promocion"],
+      resp:()=>{let m=`**Nuestros Combos:**\n\n`;BIZ.combos.forEach((c,i)=>m+=`**${i+1}. ${c.nombre}** — $${c.precio} RD\n${c.desc}\n\n`);m+=`Cual te gusta? Te ayudo a pedirlo.`;return[m];}
+    },
+    { id:"menu_pollo", keys:["pollo","pieza","pechuga","muslo","contramuslo","alita","picante","pica pollo","sazon"],
+      resp:()=>{let m=`**Pollo — Nuestro Specialty:**\n\n`;BIZ.menu.pollo.forEach(p=>m+=`• **${p.nombre}** — $${p.precio} RD\n  ${p.desc}\n`);m+=`\nTodo nuestro pollo se marina 24 horas y se frie al momento. Crujiente por fuera, jugoso por dentro. Cuantas piezas quieres?`;return[m];}
+    },
+    { id:"acompanamientos", keys:["fritos","tostones","moro","arroz","ensalada","yuca","arepa","guarnicion","acompanamiento","lado"],
+      resp:()=>{let m=`**Acompanamientos:**\n\n`;BIZ.menu.acompanamientos.forEach(a=>m+=`• **${a.nombre}** — $${a.precio} RD\n  ${a.desc}\n`);m+=`\nQue te gustaria agregar a tu pedido?`;return[m];}
+    },
+    { id:"bebidas", keys:["bebida","refresco","agua","jugo","malta","coco","tomar","beber"],
+      resp:()=>{let m=`**Bebidas:**\n\n`;BIZ.menu.bebidas.forEach(b=>m+=`• **${b.nombre}** — $${b.precio} RD\n  ${b.desc}\n`);m+=`\nCual prefieres con tu pedido?`;return[m];}
+    },
+    { id:"precio", keys:["cuanto cuesta","precio","cuanto es","cuanto vale","costo","tarifa","barato","economico","caro"],
+      resp:()=>{let m=`Nuestros precios:\n\n**Combos:**\n`;BIZ.combos.forEach(c=>m+=`• ${c.nombre}: $${c.precio} RD\n`);m+=`\n**Pollo por pieza desde:** $80 RD\n**Acompanamientos desde:** $45 RD\n**Bebidas desde:** $35 RD\n\nEl combo mas economico es el **Sara Simple a $190 RD**. Te lo preparo?`;return[m];}
+    },
+    { id:"sucursal", keys:["sucursal","sucursales","ubicacion","direccion","donde quedan","donde estan","cerca","local","tienda","restaurante"],
+      resp:()=>{let m=`**Nuestras ${BIZ.sucursales.length} Sucursales:**\n\n`;BIZ.sucursales.forEach((s,i)=>m+=`**${i+1}. ${s.nombre}**\n${s.direccion}\n${s.horario}\nTel: ${s.telefono}\n\n`);m+=`Puedo llamarte a la mas cercana o abrir el mapa. Que prefieres?`;return[m];}
+    },
+    { id:"horario", keys:["horario","hora","abierto","cerrado","a que hora","abren","cierran","cuando abren","cuando cierran","disponible"],
+      resp:()=>[`**Horarios generales:** ${BIZ.horario}\n\nAlgunas sucursales extienden hasta las 11 PM (como Santiago). Siempre es mejor llamar antes si llegas tarde.\n\nQuieres que te conecte con una sucursal?`]
+    },
+    { id:"delivery", keys:["delivery","domicilio","envio","traer","llevar","uber eats","pedidosya","uber","app","mandar","enviar"],
+      resp:()=>{let m=`**Pedimos por delivery en:**\n\n`;BIZ.delivery.forEach(d=>m+=`• **${d}**\n`);m+=`\nTambien puedes llamar directo a tu sucursal y ellos te envian.\n\nQuieres que te pase el telefono de la sucursal mas cercana?`;return[m];}
+    },
+    { id:"pedir", keys:["pedir","pedido","ordenar","comprar","quiero","dame","me llevo","voy a pedir","hacer pedido","armar pedido"],
+      resp:()=>[`Perfecto! Vamos a armar tu pedido. Dime:\n\n1. **Que combos o piezas de pollo quieres?**\n2. **Que acompanamientos?**\n3. **Que bebidas?**\n4. **Lo recoges en sucursal o quieres delivery?**\n\nO si ya sabes lo que quieres, escribemelo y te doy el total.`]
+    },
+    { id:"recomendar", keys:["recomiendame","que me sugieres","no se que pedir","no se que quiero","que me dices","sugerencia","ayuda a elegir"],
+      resp:()=>[`Claro! Dependiendo de cuanta hambre tengas:\n\n**Para ti solo:** Sara Simple ($190 RD) — 1 pieza + fritos. Suficiente y economico.\n\n**Para dos:** Combo Duo ($680 RD) — 4 piezas + 2 fritos + 2 bebidas. Perfecto para compartir.\n\n**Para la familia:** Combo Familiar ($1,700 RD) — 8 piezas + 3 acompanamientos + 4 bebidas + ensalada. Todos comen bien.\n\n**Mi recomendacion:** Si es tu primera vez, prueba el **Combo Sara 1 ($380 RD)**. Es nuestro clasico y el que mas pide la gente. Cuantos son?`]
+    },
+    { id:"picante", keys:["picante","pica","brava","salsa picante","chile","habanero","spicy"],
+      resp:()=>[`Tenemos **Pica Pollo Picante** ($105 RD la pieza) con nuestro sazon picante especial. No es extremo, pero si le da un buen toque.\n\nTambien tenemos **salsa picante extra** ($15 RD) que puedes agregar a cualquier pedido.\n\nNivel de picante: **Medio** (ni suave ni agresivo, perfecto para dominicanos). Te animas a probarlo?`]
+    },
+    { id:"contacto", keys:["telefono","llamar","contacto","numero","whatsapp","wsp","comunicar"],
+      resp:()=>[`**Contacto:**\n\n• **Telefono central:** ${BIZ.telefono}\n• **WhatsApp:** +${BIZ.whatsapp}\n• **Instagram:** ${BIZ.instagram}\n\nO si prefieres, dime en que zona estas y te doy el telefono directo de tu sucursal mas cercana.`]
+    },
+    { id:"metodo", keys:["como preparan","receta","como hacen","que lleva","marinado","ingredientes","frito","que es pica pollo","sazon"],
+      resp:()=>[`Nuestro secreto (bueno, no tan secreto):\n\n1. **Marinado 24 horas** con un blend de especias dominicanas (ajo, oregano, naranja agria, comino, pimienta)\n2. **Empanizado a mano** con harina sazonada\n3. **Frito en aceite caliente** hasta lograr el dorado perfecto\n4. **Sin congelados, sin atajos** — todo fresco, todo al momento\n\nLa receta es de la abuela Sara. Lleva 15+ anos sin cambiar un gramo. Y la gente vuelve por eso.`]
+    },
+    { id:"agradecimiento", keys:["gracias","muchas gracias","genial","perfecto","excelente","rico","bueno","suena bien","ok","vale","dale"],
+      resp:()=>[`Con gusto! Si necesitas algo mas, aqui estoy. Y recuerda: nuestro pollo esta frio... digo, CALIENTE y crujiente esperandote. Quandieres tu pedido, me dices!`,`Me alegra! El pica pollo de Sara no decepciona. Si ya tienes hambre, armemos ese pedido ya!`]
+    },
+    { id:"despedida", keys:["adios","bye","chao","hasta luego","nos vemos","me voy","luego"],
+      resp:()=>[`Hasta pronto! Cuando tengas hambre, ya sabes donde encontrarnos. Pica Pollo Sara te espera con el pollo mas crujiente de RD. Buen provecho cuando vengas!`]
+    }
+];
+
+// Estado del chat
+let chatOpen=false, convHist=[], isTyping=false;
+
+function toggleChat(){
+    chatOpen=!chatOpen;
+    const w=document.getElementById('chatWindow'), ic=document.getElementById('chatToggleIcon'), b=document.getElementById('chatBadge');
+    if(chatOpen){w.classList.add('open');ic.className='fas fa-times';b.style.display='none';if(!convHist.length)initChat();setTimeout(()=>document.getElementById('chatInput').focus(),400);}
+    else{w.classList.remove('open');ic.className='fas fa-comments';}
+}
+function openChat(){if(!chatOpen)toggleChat();}
+
+function initChat(){
+    const h=new Date().getHours();const g=h<12?"Buenos dias":h<19?"Buenas tardes":"Buenas noches";
+    addBot(`${g}! Bienvenido a **${BIZ.nombre}**. Soy tu asistente para pedidos.\n\nPuedo ayudarte a:\n• Ver combos y precios\n• Armar tu pedido\n• Encontrar tu sucursal mas cercana\n• Pedir por delivery\n\nQue te antoja hoy?`);
+    showQR(["Ver combos","Recomiendame algo","Sucursales","Pedir por delivery"]);
+}
+
+function addBot(t){convHist.push({role:'bot',text:t,time:new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})});renderMsg();}
+function addUser(t){convHist.push({role:'user',text:t,time:new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})});renderMsg();}
+
+function renderMsg(){
+    const c=document.getElementById('chatMessages');c.innerHTML='';
+    convHist.forEach(m=>{
+        const d=document.createElement('div');d.className=`msg ${m.role}`;
+        d.innerHTML=m.text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')+`<span class="mt">${m.time}</span>`;
+        c.appendChild(d);
+    });
+    c.scrollTop=c.scrollHeight;
+}
+
+function showQR(replies){
+    const c=document.getElementById('quickReplies');c.innerHTML='';
+    replies.forEach(t=>{const b=document.createElement('button');b.className='qr';b.textContent=t;b.onclick=()=>{c.innerHTML='';processInput(t);};c.appendChild(b);});
+}
+
+function showTyping(){isTyping=true;const c=document.getElementById('chatMessages');const d=document.createElement('div');d.className='typing-ind';d.id='typInd';d.innerHTML='<span></span><span></span><span></span>';c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function hideTyping(){isTyping=false;const e=document.getElementById('typInd');if(e)e.remove();}
+
+function processInput(text){
+    if(!text.trim()||isTyping)return;
+    addUser(text.trim());
+    document.getElementById('quickReplies').innerHTML='';
+    showTyping();
+    setTimeout(()=>{hideTyping();const r=generate(text.trim());addBot(r.text);if(r.qr)showQR(r.qr);},600+Math.random()*700);
+}
+
+function generate(input){
+    const n=input.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    let best=null,bestScore=0;
+
+    // Buscar combo específico
+    for(const c of BIZ.combos){
+        const cn=c.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        if(n.includes(cn.replace(/ /g,"").substring(0,8))){
+            return {text:`**${c.nombre}** — $${c.precio} RD\n\n${c.desc}\n\nExcelente eleccion! Quieres:\n1. **Recoger en sucursal** — Te digo la mas cercana\n2. **Delivery** — Te ayudo a pedir por app\n\nQue prefieres?`, qr:["Recoger en sucursal","Quiero delivery","Agregar mas al pedido","Ver otros combos"]};
+        }
+    }
+
+    for(const intent of INTENTS){
+        if(!intent.keys)continue;
+        let score=0;
+        for(const kw of intent.keys){
+            const nk=kw.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+            if(n.includes(nk))score+=nk.length;
+        }
+        if(score>bestScore){bestScore=score;best=intent;}
+    }
+
+    if(best&&bestScore>=2){
+        const responses=best.resp({});
+        return {text:responses[Math.floor(Math.random()*responses.length)], qr:getQR(best.id)};
+    }
+
+    const fallbacks=[
+        `No estoy seguro de eso, pero puedo ayudarte con lo que se me da bien: **vender pollo**.\n\nPreguntame sobre:\n• Combos y precios\n• Menu completo\n• Sucursales cercanas\n• Delivery\n\nQue te interesa?`,
+        `Hmm, esa no es mi especialidad. Pero si me dices que quieres comer, te ayudo a armar el pedido perfecto!`
+    ];
+    return {text:fallbacks[Math.floor(Math.random()*fallbacks.length)], qr:["Ver combos","Recomiendame algo","Sucursales","Pedir delivery"]};
+}
+
+function getQR(id){
+    const m={
+        "saludo":["Ver combos","Recomiendame algo","Sucursales","Pedir delivery"],
+        "combo":["Combo Sara 1","Combo Familiar","Sara Simple","Combo Duo"],
+        "menu_pollo":["Ver combos","Acompanamientos","Recomiendame","Armar pedido"],
+        "acompanamientos":["Ver pollo","Ver bebidas","Armar pedido","Ver combos"],
+        "bebidas":["Ver pollo","Ver combos","Armar pedido"],
+        "precio":["Ver combos","Sara Simple","Combo Familiar","Recomiendame"],
+        "sucursal":["Llamar sucursal","Ver mapa","Pedir delivery","Ver combos"],
+        "horario":["Ver sucursales","Pedir ahora","Llamar central"],
+        "delivery":["Ver combos","Armar pedido","Sucursales","Llamar central"],
+        "pedir":["Ver combos","Ver pollo","Acompanamientos","Sucursales"],
+        "recomendar":["Sara Simple","Combo Sara 1","Combo Familiar","Combo Duo"],
+        "picante":["Pedir picante","Ver combos","Ver pollo"],
+        "contacto":["Ver sucursales","Llamar central","Pedir delivery"],
+        "metodo":["Ver combos","Pedir ahora","Sucursales"],
+        "agradecimiento":["Ver combos","Armar pedido","Sucursales","Delivery"],
+        "despedida":[]
+    };
+    return m[id]||["Ver combos","Recomiendame","Sucursales","Delivery"];
+}
+
+function sendMessage(){const i=document.getElementById('chatInput');const t=i.value.trim();if(!t)return;i.value='';processInput(t);}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+
+// ===== SCROLL =====
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+
+// ===== REVEAL =====
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');}),{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
